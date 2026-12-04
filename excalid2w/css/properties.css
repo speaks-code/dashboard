@@ -1,0 +1,165 @@
+/* properties.css — barra vertical de propiedades del rectángulo.
+   Reutiliza .btn (toolbar.css) y las variables de main.css. No modifica reglas existentes. */
+
+.barra-props[hidden],
+.barra-props [hidden] { display: none !important; }
+
+.barra-props {
+  position: absolute;
+  left: 12px;
+  top: 100px;                       /* debajo de la barra superior y de su texto de ayuda */
+  z-index: 9;                       /* bajo los menús desplegables (10001) y el menú contextual */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 3px;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.pp-item { position: relative; }
+
+.pp-sep {
+  width: 24px;
+  height: 1px;
+  margin: 5px 0;
+  background: var(--linea);
+}
+
+/* Indicador del color actual bajo el icono (el nombre y valor van en title/aria-label) */
+.pp-ind {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 3px;
+  height: 4px;
+  border: 1px solid rgba(0, 0, 0, .3);
+  border-radius: 2px;
+}
+.pp-ind-none {
+  background:
+    linear-gradient(135deg, transparent 40%, #e03131 40%, #e03131 60%, transparent 60%),
+    #ffffff;
+}
+
+/* Submenú a la derecha del botón (mismo aspecto que «Más herramientas») */
+.pp-flyout {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  z-index: 1;
+  width: 212px;
+  padding: 10px;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.pp-etq {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.pp-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Muestras de color */
+.pp-sw {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+.pp-sw:hover { box-shadow: 0 0 0 2px var(--acento-suave); }
+.pp-sw[aria-pressed="true"] {
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+/* Estado activo también con forma (no solo color): punto central */
+.pp-sw[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1px solid #1b1b1f;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.pp-sw-none {
+  background:
+    linear-gradient(135deg, transparent 46%, #e03131 46%, #e03131 54%, transparent 54%),
+    #ffffff;
+}
+
+.pp-color {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Opciones con icono (ancho, estilo, esquinas) */
+.pp-op {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  color: var(--icono);
+}
+.pp-op:hover { background: var(--hover); }
+.pp-op[aria-pressed="true"] {
+  background: var(--acento-suave);
+  border-color: var(--acento);
+  color: var(--acento-fuerte);
+}
+
+/* Opacidad */
+.pp-fila-op { flex-wrap: nowrap; }
+.pp-fila-op input[type="range"] { flex: 1; min-width: 0; accent-color: var(--acento); }
+.pp-valor {
+  flex: none;
+  width: 42px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* Pantallas estrechas: la barra pasa abajo en horizontal y los submenús se abren hacia arriba */
+@media (max-width: 640px) {
+  .barra-props {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 3px 8px;
+  }
+  .pp-item { position: static; }
+  .pp-sep { width: 1px; height: 24px; margin: 0 5px; }
+  .pp-flyout {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: calc(100% + 10px);
+    width: auto;
+  }
+}

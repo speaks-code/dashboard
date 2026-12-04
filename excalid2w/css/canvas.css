@@ -1,0 +1,399 @@
+/* canvas.css — lienzo y pantalla de bienvenida */
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lienzo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 88px;          /* deja libre la barra y el texto de ayuda */
+  background: var(--fondo);
+}
+
+/* El contenedor conserva sus dimensiones: la ayuda queda fuera del flujo. */
+.barra-wrap {
+  position: relative;
+}
+
+/* Texto de ayuda alineado al ancho de la barra, sin ensancharla. */
+.ayuda-lienzo {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+/* El desplegable «Más herramientas» debe quedar por encima del texto de ayuda. */
+.barra-wrap #menu-herramientas {
+  z-index: 10001;
+}
+
+.ayuda-item {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: #f7f7f9;
+  font: inherit;
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+/* Pantalla de bienvenida */
+.bienvenida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.marca-nombre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1;
+  color: #1e1b5e;
+}
+
+.marca-ico {
+  width: 46px;
+  height: 46px;
+  color: var(--acento);
+}
+
+.bienvenida-txt {
+  margin: 0;
+  font-family: var(--fuente-manual);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.bienvenida-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.enlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  color: #4a4a56;
+}
+
+.enlace .ico { color: var(--texto-suave); }
+.enlace:hover { background: var(--hover); }
+
+@media (max-width: 520px) {
+  .marca-nombre { font-size: 30px; }
+  .marca-ico { width: 36px; height: 36px; }
+  .bienvenida-txt { font-size: 16px; }
+}
+
+
+/* Superficie SVG de dibujo: el modelo gráfico inicial se representa en esta capa. */
+.superficie-dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.bienvenida {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bienvenida .enlace {
+  pointer-events: auto;
+}
+
+.lienzo.con-contenido .bienvenida {
+  display: none;
+}
+
+.superficie-dibujo [data-elemento] {
+  vector-effect: non-scaling-stroke;
+}
+
+.superficie-dibujo [data-elemento].seleccionado {
+  filter: drop-shadow(0 0 2px var(--acento));
+}
+
+.superficie-dibujo [data-elemento].seleccionado:not(text) {
+  stroke: var(--acento) !important;
+  stroke-dasharray: 5 3;
+}
+
+.superficie-dibujo text {
+  font-family: var(--fuente-ui);
+  user-select: none;
+}
+
+.superficie-dibujo .nota-fondo {
+  fill: #fff2a8;
+  stroke: #d6bd52;
+  stroke-width: 1.4;
+}
+
+.superficie-dibujo .texto-nota {
+  fill: #37311c;
+  font-size: 16px;
+}
+
+.lienzo[data-herramienta="hand"] .superficie-dibujo { cursor: grab; }
+.lienzo[data-herramienta="hand"].arrastrando .superficie-dibujo { cursor: grabbing; }
+.lienzo[data-herramienta="select"] .superficie-dibujo { cursor: default; }
+.lienzo[data-herramienta="text"] .superficie-dibujo,
+.lienzo[data-herramienta="note"] .superficie-dibujo { cursor: text; }
+
+/* Manijas de redimensionado y marco de selección */
+.marco-seleccion {
+  stroke: var(--acento);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.manija {
+  fill: #ffffff;
+  stroke: var(--acento);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: nwse-resize;
+  pointer-events: all;
+}
+
+.manija[data-handle="n"],
+.manija[data-handle="s"] { cursor: ns-resize; }
+.manija[data-handle="e"],
+.manija[data-handle="w"] { cursor: ew-resize; }
+.manija[data-handle="ne"],
+.manija[data-handle="sw"] { cursor: nesw-resize; }
+.manija[data-handle="nw"],
+.manija[data-handle="se"] { cursor: nwse-resize; }
+.manija[data-handle="start"],
+.manija[data-handle="end"] { cursor: move; }
+
+/* ── Panel de depuración ─────────────────────────────────────────────────── */
+.panel-debug {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(22, 22, 28, 0.94);
+  color: #e8e8ef;
+  font: 12px/1.45 ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  user-select: text;
+}
+
+.panel-debug[hidden] {
+  display: none !important;
+}
+
+.panel-debug h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a5a0ff;
+}
+
+.panel-debug .fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-debug .clave {
+  color: #9a9aaa;
+  flex: none;
+}
+
+.panel-debug .valor {
+  text-align: right;
+  word-break: break-all;
+  color: #f0f0f5;
+}
+
+.panel-debug .valor.ok { color: #6ddea8; }
+.panel-debug .valor.warn { color: #f0c14a; }
+.panel-debug .valor.err { color: #ff8a8a; }
+
+.panel-debug .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.panel-debug button {
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e8ef;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.panel-debug button:hover {
+  background: rgba(105, 101, 219, 0.35);
+  border-color: rgba(165, 160, 255, 0.5);
+}
+
+.panel-debug button.activo {
+  background: rgba(105, 101, 219, 0.55);
+  border-color: #a5a0ff;
+}
+
+.panel-debug .log {
+  margin-top: 10px;
+  max-height: 120px;
+  overflow: auto;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #b8b8c8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.panel-debug .atajo {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #6a6a78;
+  text-align: right;
+}
+
+/* Herramientas del menú Más */
+.etiqueta-marco {
+  font-family: var(--fuente-ui);
+  font-size: 12px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.trazo-laser {
+  pointer-events: none;
+}
+
+.lazo-preview {
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.lienzo[data-herramienta="laser"] .superficie-dibujo { cursor: crosshair; }
+.lienzo[data-herramienta="bucket"] .superficie-dibujo { cursor: cell; }
+.lienzo[data-herramienta="lasso"] .superficie-dibujo { cursor: crosshair; }
+.lienzo[data-herramienta="frame"] .superficie-dibujo { cursor: crosshair; }
+.lienzo[data-herramienta="shape-detect"] .superficie-dibujo { cursor: crosshair; }
+
+.superficie-dibujo image {
+  user-select: none;
+}
+
+/* El texto de notas, marcos y embeds no hereda el trazo de selección */
+.superficie-dibujo [data-elemento].seleccionado text { stroke: none; }
+
+/* Embed: la tapa captura el ratón para poder seleccionar y mover; con doble clic se libera la página */
+.superficie-dibujo .embed-tapa {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.superficie-dibujo [data-tipo="embed"][data-interactivo] .embed-tapa { pointer-events: none; }
+
+/* Editor de texto en el lugar */
+.editor-texto {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 2px;
+  border: 1px dashed var(--acento);
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: #25252b;
+  font-family: var(--fuente-ui);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.editor-texto.nota {
+  background: #fff2a8;
+  border: 1px solid #d6bd52;
+  border-radius: 4px;
+  color: #37311c;
+}
+
+
+/* Menú contextual de acciones rápidas */
+.menu-contextual[hidden],
+.menu-contextual-orden[hidden] { display: none !important; }
+.menu-contextual {
+  position: fixed; z-index: 2147483647 !important; width: 276px; max-height: min(78vh, 560px);
+  overflow: auto; padding: 8px; border: 1px solid var(--linea); border-radius: 10px;
+  background: var(--superficie); color: var(--texto); box-shadow: var(--sombra);
+  user-select: none;
+}
+.menu-contextual-titulo { padding: 5px 7px 7px; color: var(--texto-suave);
+  font-size: 10px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.menu-contextual-orden { padding-bottom: 8px; margin-bottom: 7px; border-bottom: 1px solid var(--linea); }
+.menu-contextual-orden-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.menu-contextual-accion { display: flex; align-items: center; gap: 7px; min-width: 0;
+  padding: 8px 7px; border-radius: 6px; font-size: 12px; text-align: left; }
+.menu-contextual-accion .ico { width: 18px; height: 18px; }
+.menu-contextual-accion:hover, .menu-contextual-herramienta:hover { background: var(--hover); }
+.menu-contextual-herramientas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.menu-contextual-herramienta { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; min-width: 0; min-height: 58px; padding: 7px 3px; border-radius: 7px; color: var(--texto); }
+.menu-contextual-herramienta .ico { width: 19px; height: 19px; }
+.menu-contextual-herramienta span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.menu-contextual-herramienta.activo { background: var(--acento-suave); color: var(--acento-fuerte); }
