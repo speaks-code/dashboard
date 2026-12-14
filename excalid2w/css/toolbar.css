@@ -1,0 +1,83 @@
+/* toolbar.css — barra superior de herramientas */
+
+.zona-superior {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 8px 0;
+  pointer-events: none;           /* el lienzo sigue accesible alrededor de la barra */
+}
+
+.barra-wrap {
+  position: relative;
+  pointer-events: auto;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding: 3px 8px;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.btn {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: var(--icono);
+}
+
+.btn:hover { background: var(--hover); }
+
+/* Estado activo: fondo + color de icono (y aria-pressed; no solo color) */
+.btn.activo {
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+}
+
+.btn .tecla {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 5px;
+  background: var(--linea);
+}
+
+/* Pantallas estrechas: la barra se desplaza horizontalmente y el menú se ancla al borde de la ventana */
+@media (max-width: 640px) {
+  .barra-wrap { position: static; max-width: 100%; }
+  .barra { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .barra::-webkit-scrollbar { display: none; }
+  .zona-superior { align-items: center; }
+}
+
+.menu-item.activo {
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+}
+.menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

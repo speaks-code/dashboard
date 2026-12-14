@@ -1,0 +1,118 @@
+/* properties.css — barras verticales de propiedades para rectángulos y rombos */
+
+.barra-props {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transform: translateY(-50%);
+}
+
+.barra-props[hidden] { display: none; }
+.barra-props .btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.pp-item { position: relative; }
+.pp-flyout {
+  position: absolute;
+  z-index: 31;
+  top: 0;
+  left: calc(100% + 9px);
+  min-width: 190px;
+  padding: 10px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+.pp-flyout[hidden] { display: none; }
+
+.pp-etq {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.pp-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pp-fila-op { min-width: 190px; }
+.pp-fila-op input[type="range"] { width: 132px; accent-color: var(--acento); }
+.pp-valor {
+  min-width: 36px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-sw,
+.pp-op {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+.pp-sw { position: relative; }
+.pp-sw[aria-pressed="true"],
+.pp-op[aria-pressed="true"] {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+.pp-sw:hover,
+.pp-op:hover { background-color: var(--hover); }
+.pp-sw-none {
+  background-image: linear-gradient(135deg, transparent 45%, #d94848 46%, #d94848 54%, transparent 55%);
+}
+.pp-color {
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+.pp-op .ico { width: 20px; height: 20px; }
+.pp-sep {
+  width: 24px;
+  height: 1px;
+  margin: 3px 0;
+  background: var(--linea);
+}
+
+@media (max-width: 640px) {
+  .barra-props {
+    top: auto;
+    bottom: 16px;
+    left: 8px;
+    transform: none;
+  }
+  .pp-flyout {
+    top: auto;
+    bottom: 0;
+    left: calc(100% + 8px);
+    max-width: min(250px, calc(100vw - 76px));
+  }
+}
