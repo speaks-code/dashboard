@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor Gráfico y Diagramación</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/toolbar.css">
+  <link rel="stylesheet" href="css/canvas.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/properties.css">
+</head>
+<body>
+
+  <!-- Iconos SVG propios (sprite en línea; sin dependencias externas) -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/></symbol>
+      <symbol id="i-mano" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v8"/><path d="M8 13l-1.6-2.2a1.5 1.5 0 0 0-2.4 1.7l3.2 5.3C8.4 19.6 10.2 21 12.7 21 16 21 17.8 18.6 17.8 15.5"/></symbol>
+      <symbol id="i-seleccion" viewBox="0 0 24 24"><path d="M6 4l12 7.2-5.2 1.4L10.4 18z" fill="currentColor"/></symbol>
+      <symbol id="i-cuadrado" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="i-rombo" viewBox="0 0 24 24"><path d="M12 4l8 8-8 8-8-8z"/></symbol>
+      <symbol id="i-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></symbol>
+      <symbol id="i-linea" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+      <symbol id="i-texto" viewBox="0 0 24 24"><path d="M6 19L12 5l6 14"/><path d="M8.6 14h6.8"/></symbol>
+      <symbol id="i-nota" viewBox="0 0 24 24"><path d="M5 5h14v10l-4 4H5z"/><path d="M15 19v-4h4"/></symbol>
+      <symbol id="i-borrador" viewBox="0 0 24 24"><path d="M5.5 14.5L13 7a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12.5 17.5H8z"/><path d="M12 20h7"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 3 3 2-2 4 4"/></symbol>
+      <symbol id="i-marco" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M4 8h16M4 16h16"/></symbol>
+      <symbol id="i-incrustar" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/></symbol>
+      <symbol id="i-forma" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="4.5"/><rect x="11" y="11" width="8" height="8" rx="1.5"/></symbol>
+      <symbol id="i-laser" viewBox="0 0 24 24"><path d="M5 19l7-7"/><circle cx="14" cy="10" r="2"/><path d="M14 4v2M19 10h-2M18 6l-1.4 1.4M10 6l1.4 1.4"/></symbol>
+      <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M5 12l7-7 6 6-7 7z"/><path d="M8 8l6 6"/><path d="M19 15c1.2 1.6 1.2 2.8 0 4-1.2-1.2-1.2-2.4 0-4z"/></symbol>
+      <symbol id="i-lazo" viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5.5" stroke-dasharray="3 2.5"/><path d="M8.5 14.5c-1 2-.5 3.5 1.2 4.5"/></symbol>
+      <symbol id="i-texto-diagrama" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="5" rx="1"/><rect x="13" y="15" width="7" height="5" rx="1"/><path d="M7.5 9v4.5a2 2 0 0 0 2 2H13"/></symbol>
+      <symbol id="i-flujo" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="5" rx="1"/><rect x="3.5" y="15.5" width="6" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/><path d="M12 8.5V12M6.5 15.5V12h11v3.5"/></symbol>
+      <symbol id="i-varita" viewBox="0 0 24 24"><path d="M5 19L15 9"/><path d="M15 4l1 2.4 2.4 1-2.4 1L15 11l-1-2.6-2.4-1 2.4-1z"/></symbol>
+      <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M4 7a1.5 1.5 0 0 1 1.5-1.5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/></symbol>
+      <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.6.8c0 1.6-2.3 1.9-2.3 3.3"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-colaborar" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3 2.5-4.5 5.5-4.5s5.1 1.5 5.5 4.5"/><circle cx="17" cy="8" r="2.2"/><path d="M16 13.2c2.6-.2 4.2 1.2 4.5 3.8"/></symbol>
+      <symbol id="i-entrar" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10"/><path d="M9 12h10"/><path d="M15.5 8.5L19 12l-3.5 3.5" transform="translate(0 0)"/></symbol>
+      <symbol id="i-traer-delante" viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="10" rx="1.5"/><path d="M10 4h9v9M14 4h5v5"/><path d="M12 12l7-8"/></symbol>
+      <symbol id="i-enviar-atras" viewBox="0 0 24 24"><rect x="10" y="4" width="10" height="10" rx="1.5"/><path d="M4 11v9h9M4 16v4h4"/><path d="M12 12l-8 8"/></symbol>
+      <!-- Marca propia del proyecto -->
+      <symbol id="marca" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="11" fill="currentColor"/><path d="M14 33l5-14 6 9 4-6 5 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="15" r="3" fill="#fff"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+
+    <!-- Barra de herramientas y menú desplegable -->
+    <header class="zona-superior">
+      <div class="barra-wrap">
+
+        <div class="barra" role="toolbar" aria-label="Herramientas de dibujo">
+          <button class="btn" type="button" aria-label="Bloquear herramienta" title="Bloquear herramienta">
+            <svg class="ico"><use href="#i-candado"/></svg>
+          </button>
+
+          <span class="sep" role="separator"></span>
+
+          <button class="btn" type="button" aria-label="Mano (mover lienzo)" data-tool="hand" title="Mano (mover lienzo)">
+            <svg class="ico"><use href="#i-mano"/></svg>
+          </button>
+          <button class="btn activo" type="button" aria-label="Selección" data-tool="select" title="Selección — V" aria-pressed="true">
+            <svg class="ico"><use href="#i-seleccion"/></svg><span class="tecla">V</span>
+          </button>
+          <button class="btn" type="button" aria-label="Rectángulo" data-tool="rect" title="Rectángulo — R" aria-pressed="false">
+            <svg class="ico"><use href="#i-cuadrado"/></svg><span class="tecla">R</span>
+          </button>
+          <button class="btn" type="button" aria-label="Rombo" data-tool="diamond" title="Rombo — D" aria-pressed="false">
+            <svg class="ico"><use href="#i-rombo"/></svg><span class="tecla">D</span>
+          </button>
+          <button class="btn" type="button" aria-label="Elipse" data-tool="ellipse" title="Elipse — O" aria-pressed="false">
+            <svg class="ico"><use href="#i-circulo"/></svg><span class="tecla">O</span>
+          </button>
+          <button class="btn" type="button" aria-label="Flecha" data-tool="arrow" title="Flecha — A" aria-pressed="false">
+            <svg class="ico"><use href="#i-flecha"/></svg><span class="tecla">A</span>
+          </button>
+          <button class="btn" type="button" aria-label="Línea" data-tool="line" title="Línea — L" aria-pressed="false">
+            <svg class="ico"><use href="#i-linea"/></svg><span class="tecla">L</span>
+          </button>
+          <button class="btn" type="button" aria-label="Lápiz" data-tool="pencil" title="Lápiz — P" aria-pressed="false">
+            <svg class="ico"><use href="#i-lapiz"/></svg><span class="tecla">P</span>
+          </button>
+          <button class="btn" type="button" aria-label="Texto" data-tool="text" title="Texto — T" aria-pressed="false">
+            <svg class="ico"><use href="#i-texto"/></svg><span class="tecla">T</span>
+          </button>
+          <button class="btn" type="button" aria-label="Nota" data-tool="note" title="Nota — N" aria-pressed="false">
+            <svg class="ico"><use href="#i-nota"/></svg><span class="tecla">N</span>
+          </button>
+          <button class="btn" type="button" aria-label="Borrador" data-tool="eraser" title="Borrador — E" aria-pressed="false">
+            <svg class="ico"><use href="#i-borrador"/></svg><span class="tecla">E</span>
+          </button>
+
+          <span class="sep" role="separator"></span>
+
+          <button class="btn" id="menu-herramientas-toggle" type="button" aria-label="Más herramientas" title="Más herramientas" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-herramientas">
+            <svg class="ico"><use href="#i-mas"/></svg>
+          </button>
+        </div>
+
+        <!-- Menú "Más herramientas" -->
+        <div class="menu" id="menu-herramientas" role="menu" aria-label="Más herramientas" hidden>
+          <button class="menu-item" type="button" role="menuitem" data-tool="image">
+            <svg class="ico"><use href="#i-imagen"/></svg><span class="menu-txt">Insertar imagen</span><span class="menu-atajo">9</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="frame">
+            <svg class="ico"><use href="#i-marco"/></svg><span class="menu-txt">Herramienta de marco</span><span class="menu-atajo">F</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="embed">
+            <svg class="ico"><use href="#i-incrustar"/></svg><span class="menu-txt">Incrustar web</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="shape-detect">
+            <svg class="ico"><use href="#i-forma"/></svg><span class="menu-txt">Dibujar a forma</span><span class="menu-atajo">Shift+X</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="laser">
+            <svg class="ico"><use href="#i-laser"/></svg><span class="menu-txt">Puntero láser</span><span class="menu-atajo">K</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="bucket">
+            <svg class="ico"><use href="#i-cubo"/></svg><span class="menu-txt">Relleno con cubo</span><span class="menu-atajo">B</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="lasso">
+            <svg class="ico"><use href="#i-lazo"/></svg><span class="menu-txt">Selección con lazo</span>
+          </button>
+
+          <div class="menu-grupo" role="presentation">Generar</div>
+
+          <button class="menu-item" type="button" role="menuitem" data-tool="text-diagram" disabled title="Pendiente de diseño">
+            <svg class="ico"><use href="#i-texto-diagrama"/></svg><span class="menu-txt">Texto a diagrama</span><span class="insignia">IA</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="mermaid" disabled title="Pendiente de diseño">
+            <svg class="ico"><use href="#i-flujo"/></svg><span class="menu-txt">Mermaid a diagrama</span>
+          </button>
+          <button class="menu-item" type="button" role="menuitem" data-tool="sketch-code" disabled title="Pendiente de diseño">
+            <svg class="ico"><use href="#i-varita"/></svg><span class="menu-txt">Boceto a código</span><span class="insignia">IA</span>
+          </button>
+        </div>
+
+        <!-- Input oculto para insertar imágenes -->
+        <input type="file" id="input-imagen" accept="image/*" hidden>
+
+        <p class="ayuda-lienzo">
+          <span class="ayuda-item">Zoom con la <kbd>rueda</kbd> ·</span>
+          <span class="ayuda-item">Restablecer vista <kbd>Ctrl</kbd>+<kbd>0</kbd> ·</span>
+          <span class="ayuda-item">Deshacer <kbd>Ctrl</kbd>+<kbd>Z</kbd> ·</span>
+          <span class="ayuda-item">Rehacer <kbd>Ctrl</kbd>+<kbd>Y</kbd> ·</span>
+          <span class="ayuda-item">Duplicar <kbd>Ctrl</kbd>+<kbd>D</kbd> ·</span>
+          <span class="ayuda-item">Mover lienzo: <kbd>Espacio</kbd>+arrastrar</span>
+        </p>
+      </div>
+    </header>
+
+    <!-- Lienzo con pantalla de bienvenida -->
+    <main class="lienzo" aria-label="Lienzo de dibujo">
+      <svg id="superficie-dibujo" class="superficie-dibujo" xmlns="http://www.w3.org/2000/svg"
+           role="application" aria-label="Área de dibujo">
+        <defs>
+          <marker id="punta-flecha" markerWidth="10" markerHeight="10" refX="8" refY="5"
+                  orient="auto" markerUnits="strokeWidth">
+            <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+          </marker>
+        </defs>
+        <g id="escena"></g>
+      </svg>
+
+
+      <section class="bienvenida" id="pantalla-bienvenida">
+        <h1 class="marca-nombre">
+          <svg class="marca-ico" aria-hidden="true"><use href="#marca"/></svg>
+          <span>EDITOR GRÁFICO</span>
+        </h1>
+
+        <p class="bienvenida-txt">
+          Tus dibujos se guardan en el almacenamiento de tu navegador.<br>
+          El almacenamiento del navegador puede borrarse inesperadamente.<br>
+          Guarda tu trabajo en un archivo con regularidad para no perderlo.
+        </p>
+
+        <ul class="bienvenida-lista">
+          <li><button class="enlace" type="button"><svg class="ico"><use href="#i-carpeta"/></svg><span>Abrir</span></button></li>
+          <li><button class="enlace" type="button"><svg class="ico"><use href="#i-ayuda"/></svg><span>Ayuda</span></button></li>
+          <li><button class="enlace" type="button"><svg class="ico"><use href="#i-colaborar"/></svg><span>Colaboración en vivo…</span></button></li>
+          <li><button class="enlace" type="button"><svg class="ico"><use href="#i-entrar"/></svg><span>Registrarse</span></button></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Menú contextual fuera de la capa del lienzo para asegurar su superposición. -->
+      <!-- Menú contextual: acciones de orden y accesos rápidos -->
+      <div class="menu-contextual" id="menu-contextual" role="menu" aria-label="Acciones rápidas" hidden>
+        <section class="menu-contextual-orden" id="menu-contextual-orden" aria-label="Orden" hidden>
+          <div class="menu-contextual-titulo">Orden</div>
+          <div class="menu-contextual-orden-acciones">
+            <button class="menu-contextual-accion" type="button" role="menuitem" data-action="bring-front" title="Traer delante" aria-label="Traer delante">
+              <svg class="ico"><use href="#i-traer-delante"/></svg><span>Traer delante</span>
+            </button>
+            <button class="menu-contextual-accion" type="button" role="menuitem" data-action="send-back" title="Enviar atrás" aria-label="Enviar atrás">
+              <svg class="ico"><use href="#i-enviar-atras"/></svg><span>Enviar atrás</span>
+            </button>
+          </div>
+        </section>
+        <div class="menu-contextual-titulo">Herramientas</div>
+        <div class="menu-contextual-herramientas">
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="select" title="Selección (V)"><svg class="ico"><use href="#i-seleccion"/></svg><span>Selección</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="hand" title="Mano"><svg class="ico"><use href="#i-mano"/></svg><span>Mano</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="rect" title="Rectángulo (R)"><svg class="ico"><use href="#i-cuadrado"/></svg><span>Rectángulo</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="diamond" title="Rombo (D)"><svg class="ico"><use href="#i-rombo"/></svg><span>Rombo</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="ellipse" title="Elipse (O)"><svg class="ico"><use href="#i-circulo"/></svg><span>Elipse</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="arrow" title="Flecha (A)"><svg class="ico"><use href="#i-flecha"/></svg><span>Flecha</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="line" title="Línea (L)"><svg class="ico"><use href="#i-linea"/></svg><span>Línea</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="pencil" title="Lápiz (P)"><svg class="ico"><use href="#i-lapiz"/></svg><span>Lápiz</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="text" title="Texto (T)"><svg class="ico"><use href="#i-texto"/></svg><span>Texto</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="note" title="Nota (N)"><svg class="ico"><use href="#i-nota"/></svg><span>Nota</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="eraser" title="Borrador (E)"><svg class="ico"><use href="#i-borrador"/></svg><span>Borrador</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="image" title="Insertar imagen (9)"><svg class="ico"><use href="#i-imagen"/></svg><span>Imagen</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="frame" title="Marco (F)"><svg class="ico"><use href="#i-marco"/></svg><span>Marco</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="embed" title="Incrustar web"><svg class="ico"><use href="#i-incrustar"/></svg><span>Incrustar</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="shape-detect" title="Dibujar a forma (Mayús+X)"><svg class="ico"><use href="#i-forma"/></svg><span>Forma</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="laser" title="Puntero láser (K)"><svg class="ico"><use href="#i-laser"/></svg><span>Láser</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="bucket" title="Relleno (B)"><svg class="ico"><use href="#i-cubo"/></svg><span>Relleno</span></button>
+          <button type="button" class="menu-contextual-herramienta" role="menuitem" data-tool="lasso" title="Selección con lazo"><svg class="ico"><use href="#i-lazo"/></svg><span>Lazo</span></button>
+        </div>
+      </div>
+
+  </div>
+
+  <script src="js/menu.js" defer></script>
+  <script src="js/editor.js" defer></script>
+  <script src="js/properties.js" defer></script>
+</body>
+</html>
