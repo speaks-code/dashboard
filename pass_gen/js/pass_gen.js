@@ -2,7 +2,7 @@
    CONFIGURACIÓN
    Cambia esta URL por la de tu Worker desplegado
    ============================================================ */
-const WORKER_URL = "https://passgen.despachodigitalizacion.workers.dev/";
+const WORKER_URL = "https://passgen.despachodigitalizacion.workers.dev/store";
 
 /* Conjuntos sin caracteres ambiguos (0/O, 1/l/I) */
 const CHARSETS = {
