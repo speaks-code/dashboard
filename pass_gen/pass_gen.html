@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SecurePass · Generador de Contraseñas</title>
+
+        <!-- Fuentes -->
+        <link rel="stylesheet" href="css/css_font.css">
+        <!-- Base + layout -->
+        <link rel="stylesheet" href="css/css_base.css">
+        <!-- Estilos de página / sidebar -->
+        <link rel="stylesheet" href="css/css_page.css">
+        <!-- Tema oscuro dashboard -->
+        <link rel="stylesheet" href="css/style.css">
+
+        <style>
+            /* Ajustes específicos de esta página (sobre el tema oscuro) */
+            body {
+                background: var(--background);
+                color: var(--text);
+                font-family: var(--font-mono);
+            }
+
+            .topbar {
+                background: var(--sidebar);
+            }
+
+            .brand-icon {
+                background: var(--blue);
+                width: 38px;
+                height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                font-size: 18px;
+            }
+
+            .main-content {
+                flex: 1;
+                min-width: 0;
+                padding: 30px;
+            }
+
+            .generator-card {
+                background: var(--panel);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 28px;
+                max-width: 640px;
+            }
+
+            .form-group {
+                margin-bottom: 22px;
+            }
+
+            .form-group label {
+                display: block;
+                color: var(--muted);
+                font-size: 12px;
+                margin-bottom: 8px;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+            }
+
+            .form-group input[type="text"],
+            .form-group input[type="number"],
+            .form-group select {
+                width: 100%;
+                background: #101827;
+                color: var(--text);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 13px 14px;
+                font-size: 15px;
+                font-family: var(--font-mono);
+            }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: var(--blue);
+            }
+
+            .options-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin-top: 8px;
+            }
+
+            .option-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: #101827;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 12px 14px;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .option-item input {
+                accent-color: var(--blue);
+                width: 16px;
+                height: 16px;
+            }
+
+            .option-item span {
+                font-size: 13px;
+                color: var(--text);
+            }
+
+            .length-row {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .length-row input[type="range"] {
+                flex: 1;
+                accent-color: var(--blue);
+            }
+
+            .length-value {
+                min-width: 42px;
+                text-align: center;
+                font-size: 18px;
+                font-weight: 600;
+                color: var(--blue);
+            }
+
+            .password-display {
+                background: #0d1520;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 18px 20px;
+                margin: 24px 0 16px;
+                font-family: var(--font-mono);
+                font-size: 18px;
+                letter-spacing: 1.5px;
+                word-break: break-all;
+                min-height: 60px;
+                display: flex;
+                align-items: center;
+                color: var(--green);
+                position: relative;
+            }
+
+            .password-display.empty {
+                color: var(--muted);
+                font-size: 14px;
+                letter-spacing: 0;
+            }
+
+            .password-display.hidden-pw {
+                color: var(--muted);
+                font-size: 14px;
+                letter-spacing: 0;
+            }
+
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 8px;
+            }
+
+            .btn {
+                border: none;
+                border-radius: 8px;
+                padding: 13px 22px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: var(--font-mono);
+                transition: background 0.15s ease;
+            }
+
+            .btn-primary {
+                background: var(--blue);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: #347ed0;
+            }
+
+            .btn-primary:disabled {
+                background: #2a3f5a;
+                color: #6b7c93;
+                cursor: not-allowed;
+            }
+
+            .btn-secondary {
+                background: transparent;
+                color: var(--muted);
+                border: 1px solid var(--border);
+            }
+
+            .btn-secondary:hover {
+                border-color: var(--blue);
+                color: var(--text);
+            }
+
+            .btn-danger {
+                background: transparent;
+                color: var(--red);
+                border: 1px solid #5c2a30;
+            }
+
+            .btn-danger:hover {
+                background: #2a1518;
+            }
+
+            .warning-box {
+                background: #2a2110;
+                border: 1px solid #806b3f;
+                color: #f2c36e;
+                border-radius: 8px;
+                padding: 14px 16px;
+                font-size: 13px;
+                line-height: 1.5;
+                margin-bottom: 22px;
+            }
+
+            .status-msg {
+                margin-top: 18px;
+                padding: 12px 16px;
+                border-radius: 8px;
+                font-size: 13px;
+                display: none;
+            }
+
+            .status-msg.success {
+                display: block;
+                background: #0f2a1c;
+                border: 1px solid #1a7f37;
+                color: var(--green);
+            }
+
+            .status-msg.error {
+                display: block;
+                background: #2a1518;
+                border: 1px solid #8b2e2e;
+                color: var(--red);
+            }
+
+            .strength-bar {
+                height: 4px;
+                background: #1a2433;
+                border-radius: 2px;
+                margin-top: 10px;
+                overflow: hidden;
+            }
+
+            .strength-fill {
+                height: 100%;
+                width: 0%;
+                border-radius: 2px;
+                transition: width 0.3s ease, background 0.3s ease;
+            }
+
+            .strength-label {
+                font-size: 11px;
+                color: var(--muted);
+                margin-top: 6px;
+            }
+
+            /* Responsive */
+            @media (max-width: 650px) {
+                .options-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .main-content {
+                    padding: 18px;
+                }
+
+                .generator-card {
+                    padding: 20px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+            <div class="row" id="row_header">
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div class="brand">
+                        <div class="brand-icon">🔑</div>
+                        <div>
+                            <h1>SecurePass</h1>
+                            <small>Generador · Escritura única · D1</small>
+                        </div>
+                    </div>
+                    <div class="connection">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="connectionLabel">Worker no configurado</span>
+                    </div>
+                </header>
+            </div>
+
+            <div class="row columns" id="row_main">
+                <div class="col--auto" style="border: 1px solid #1a7f37;">
+                    <div class="layout">
+                        <!-- SIDEBAR -->
+                        <aside class="sidebar" id="page-main">
+                            <div class="menu-label">MENÚ</div>
+                            <button class="nav-item active">Generar</button>
+                            <button class="nav-item" disabled style="opacity:0.4;cursor:not-allowed;">Consultar
+                                (deshabilitado)</button>
+
+                            <div class="sidebar-bottom">
+                                <small>Solo escritura</small>
+                                <small>Sin endpoints de lectura</small>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <div class="col" id="main_col_rigth">
+                    <!-- CONTENIDO PRINCIPAL -->
+                    <main class="main-content">
+                        <div class="page-heading">
+                            <div>
+                                <h2>Nueva contraseña</h2>
+                                <p>Se genera localmente, se muestra una sola vez y se envía a D1. No se puede
+                                    recuperar
+                                    desde
+                                    esta página.</p>
+                            </div>
+                            <div class="demo-badge">WRITE-ONLY</div>
+                        </div>
+
+                        <div class="generator-card">
+                            <div class="warning-box">
+                                ⚠️ <strong>Importante:</strong> La contraseña se muestra <strong>una sola
+                                    vez</strong>.
+                                Después de guardarla en D1 se elimina de la pantalla y no hay forma de consultarla
+                                desde
+                                aquí.
+                                Cópiala antes de confirmar el guardado.
+                            </div>
+
+                            <!-- Etiqueta -->
+                            <div class="form-group">
+                                <label for="label">Etiqueta / Nombre</label>
+                                <input type="text" id="label" placeholder="Ej: correo personal, GitHub, banco..."
+                                    maxlength="80" autocomplete="off">
+                            </div>
+
+                            <!-- Longitud -->
+                            <div class="form-group">
+                                <label>Longitud</label>
+                                <div class="length-row">
+                                    <input type="range" id="length" min="12" max="64" value="24">
+                                    <span class="length-value" id="lengthValue">24</span>
+                                </div>
+                            </div>
+
+                            <!-- Opciones -->
+                            <div class="form-group">
+                                <label>Caracteres permitidos</label>
+                                <div class="options-grid">
+                                    <label class="option-item">
+                                        <input type="checkbox" id="optUpper" checked>
+                                        <span>Mayúsculas (A-Z)</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="checkbox" id="optLower" checked>
+                                        <span>Minúsculas (a-z)</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="checkbox" id="optNumbers" checked>
+                                        <span>Números (0-9)</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="checkbox" id="optSymbols" checked>
+                                        <span>Símbolos (!@#$%…)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Botón generar -->
+                            <div class="actions">
+                                <button class="btn btn-primary" id="btnGenerate">Generar contraseña</button>
+                                <button class="btn btn-secondary" id="btnCopy" disabled>Copiar</button>
+                                <button class="btn btn-danger" id="btnClear" disabled>Borrar de pantalla</button>
+                            </div>
+
+                            <!-- Display de la contraseña -->
+                            <div class="password-display empty" id="passwordDisplay">
+                                La contraseña aparecerá aquí
+                            </div>
+
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-label" id="strengthLabel">—</div>
+
+                            <!-- Guardar -->
+                            <div class="actions" style="margin-top: 24px;">
+                                <button class="btn btn-primary" id="btnSave" disabled>
+                                    Guardar en D1 (irreversible)
+                                </button>
+                            </div>
+
+                            <div class="status-msg" id="statusMsg"></div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+        <script src="js/pass_gen.js"></script>
+    </body>
+
+</html>
