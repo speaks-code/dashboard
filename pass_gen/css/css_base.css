@@ -1,0 +1,425 @@
+/* ============================================================
+   00. VARIABLES Y CONFIGURACIÓN VISUAL
+   ============================================================ */
+
+:root {
+    /* PALETA */
+    --accent: #0969da;
+    --body_white: #FFFFFF;
+
+    --bg: #f5f6f7;
+    --bg-card: #ffffff;
+
+    --border: #e1e4e8;
+    --border-hover: #0969da;
+
+    --btnText-refresh: #4B42FF;
+    --btnText-gray: #25252c;
+
+    --danger: #cf222e;
+    --danger-bg: #ffebe9;
+
+    --linea: rgba(26, 26, 26, .18);
+    --linea-fuerte: rgba(26, 26, 26, .40);
+
+    --papel: #f4f1ea;
+    --positive: #1a7f37;
+    --positive-bg: #dafbe1;
+
+    --text-primary: #25252c;
+    --text-secondary: #5f6b7a;
+    --text-muted: #8c959f;
+
+    --blue: var(--accent);            /* token general: azul de marca/acento */
+    --green: var(--positive);         /* token general: verde (app.js lo usa inline) */
+
+    --tinta: #1a1a1a;
+    --tinta-62: rgba(26, 26, 26, .62);
+
+    --verde: #2f5d3a;
+    --rojo: #8b2e2e;
+
+    --font-size-base: 14px;
+    --line-height-base: 1.5;
+
+    /* CONTENEDOR */
+    --ancho-max: 1060px;
+    --padding-lateral: 5px;
+
+    /* ESPACIAMIENTO */
+    --espacio-xs: 6px;
+    --espacio-sm: 10px;
+    --espacio-md: 16px;
+    --espacio-lg: 24px;
+    --espacio-xl: 32px;
+
+    /* DISTRIBUCIÓN */
+    --row-gap: 16px;
+    --column-gap: 20px;
+
+    /* CAJAS */
+    --caja-padding: 16px;
+    --caja-border: 1px solid var(--linea);
+    --caja-radius: 2px;
+
+}
+
+
+/* ============================================================
+   01. NORMALIZACIÓN GLOBAL
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--papel);
+    color: var(--tinta);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    font-weight: 400;
+    line-height: var(--line-height-base);
+}
+
+
+/* ============================================================
+   02. ELEMENTOS TIPOGRÁFICOS
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    color: var(--tinta);
+    line-height: 1.2;
+}
+
+h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+}
+
+p {
+    margin: 0;
+}
+
+strong, b {
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   03. ELEMENTOS GENERALES
+   ============================================================ */
+
+a {
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+}
+
+img, video {
+    height: auto;
+}
+
+
+/* ============================================================
+   04. CONTENEDOR PRINCIPAL
+   ============================================================ */
+
+.container {
+    width: 100%;
+    max-width: var(--ancho-max);
+    min-width: 0;
+
+    margin-inline: auto;
+    padding-inline: var(--padding-lateral);
+
+    background: var(--body_white);
+
+    /* Contención horizontal */
+    overflow-x: clip;
+}
+
+
+/* ============================================================
+   05. SECCIONES PRINCIPALES
+   ============================================================ */
+
+.container > section {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    gap: var(--row-gap);
+}
+
+
+/* ENCABEZADO */
+
+/* Nota: el HTML usa section.headers / section.footer.
+   Se unifica el nombre para que el estilo aplique sin tocar el HTML. */
+
+.headers {
+    padding-block: var(--espacio-md);
+    border-bottom: 3px double var(--linea-fuerte);
+}
+
+
+/* CUERPO */
+
+.page-main {
+    padding-block: var(--espacio-md);
+}
+
+
+/* PIE */
+
+.footer {
+    padding-block: var(--espacio-md);
+    border-top: 0px solid var(--linea);
+}
+
+
+/* ============================================================
+   06. FILAS GENERALES
+   ============================================================ */
+
+/* .row = organizador. Por defecto despliega sus hijos en COLUMNA
+   (apilados). El lado a lado se declara con .columns;
+   el apilado forzado se declara con .stacked.
+   Restringido a div.row (nesting intencional). */
+
+div {
+    .row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        min-width: 0;
+
+        margin: 0;
+        padding: 0;
+
+        gap: var(--row-gap);
+    }
+}
+
+
+/* ============================================================
+   07. COLUMNAS GENERALES
+   ============================================================ */
+.col {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.col--auto {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+}
+
+.col--grow {
+    flex: 1 1 0;
+}
+
+
+/* ============================================================
+   08. FILAS CON COLUMNAS PARALELAS (lado a lado)
+   ============================================================ */
+
+div {
+    .row.columns {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: var(--column-gap);
+    }
+
+    .row.columns > .col {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .row.columns > .col--auto {
+        flex: 0 1 auto;
+    }
+}
+
+
+/* ============================================================
+   09. FILAS CON COLUMNAS APILADAS (apilado forzado)
+   ============================================================ */
+
+/* .row.stacked fuerza el apilado: las .col hijas no pueden
+   ajustarse de otra manera (no se permite disponerlas lado a lado). */
+
+div {
+    .row.stacked {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--row-gap);
+    }
+
+    .row.stacked > .col {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* ============================================================
+   10. DISTRIBUCIÓN IZQUIERDA / DERECHA
+   ============================================================ */
+
+.row--split {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.row--split > .left {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.row--split > .right {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+}
+
+
+/* ============================================================
+   11. CAJAS INTERNAS
+   ============================================================ */
+
+.box {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: var(--caja-padding);
+
+    border: var(--caja-border);
+    border-radius: var(--caja-radius);
+
+    background: var(--body_white);
+}
+
+
+/* ============================================================
+   12. CONTROL DE DIMENSIONES Y DESBORDAMIENTOS
+   ============================================================ */
+
+.row > *,
+.col > *,
+.box > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img, video, canvas, svg, iframe {
+    max-width: 100%;
+}
+
+.text-wrap {
+    overflow-wrap: anywhere;
+}
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    width: 100%;
+}
+
+
+/* ============================================================
+   13. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    :root {
+        --padding-lateral: 16px;
+        --column-gap: 12px;
+        --row-gap: 12px;
+    }
+
+    /* Las filas lado a lado pasan a apilarse.
+       Nomenclatura unificada a .row.columns (compuesto). */
+
+    .row.columns {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .row.columns > .col,
+    .row.columns > .col--auto {
+        flex: none;
+
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Las filas apiladas conservan su distribución. */
+
+    .row.stacked {
+        flex-direction: column;
+    }
+
+    /* Izquierda y derecha pasan a filas independientes. */
+
+    .row--split {
+        flex-wrap: wrap;
+    }
+
+    .row--split > .left,
+    .row--split > .right {
+        flex: 1 1 100%;
+        text-align: left;
+    }
+
+}
